@@ -30,6 +30,42 @@
       object-fit: cover;
       object-position: center 24%;
     }
+    .zoomable-screenshot { cursor: zoom-in; }
+    .zoomable-screenshot:focus-visible { outline: 3px solid #8a1f2d; outline-offset: 3px; }
+    #screenshotLightbox {
+      max-width: 96vw;
+      max-height: 96vh;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      background: transparent;
+    }
+    #screenshotLightbox::backdrop { background: rgba(24, 18, 17, 0.82); }
+    .screenshot-lightbox-content { position: relative; }
+    #screenshotLightboxImage {
+      display: block;
+      max-width: 92vw;
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 0.75rem;
+      background: #fff;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+      cursor: zoom-out;
+    }
+    #screenshotLightboxClose {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      display: grid;
+      width: 2.5rem;
+      height: 2.5rem;
+      place-items: center;
+      border: 0;
+      border-radius: 9999px;
+      background: rgba(51, 35, 34, 0.88);
+      color: #fff;
+      cursor: pointer;
+    }
     .saleshub-mobile-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -895,6 +931,17 @@
 
   </div>
 
+  <dialog id="screenshotLightbox" aria-label="Enlarged screenshot">
+    <div class="screenshot-lightbox-content">
+      <button id="screenshotLightboxClose" type="button" aria-label="Close enlarged screenshot">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+      <img id="screenshotLightboxImage" alt="" />
+    </div>
+  </dialog>
+
   <script>
     const slides = Array.from(document.querySelectorAll('.slide'));
     const prevBtn = document.getElementById('prevBtn');
@@ -904,6 +951,9 @@
     const notesBox = document.getElementById('speakerNotesBox');
     const notesText = document.getElementById('speakerNotesText');
     const toggleNotesBtn = document.getElementById('toggleNotesBtn');
+    const screenshotLightbox = document.getElementById('screenshotLightbox');
+    const screenshotLightboxImage = document.getElementById('screenshotLightboxImage');
+    const screenshotLightboxClose = document.getElementById('screenshotLightboxClose');
 
     let current = 0;
     let showNotes = false;
@@ -941,6 +991,36 @@
       toggleNotesBtn.setAttribute('aria-pressed', String(showNotes));
     });
 
+    function openScreenshot(image) {
+      screenshotLightboxImage.src = image.currentSrc || image.src;
+      screenshotLightboxImage.alt = image.alt;
+      screenshotLightbox.showModal();
+    }
+
+    document.querySelectorAll('.saleshub-shot img, .saleshub-mobile-strip img').forEach((image) => {
+      image.classList.add('zoomable-screenshot');
+      image.tabIndex = 0;
+      image.setAttribute('role', 'button');
+      image.setAttribute('aria-label', `Enlarge screenshot: ${image.alt}`);
+      image.addEventListener('click', () => openScreenshot(image));
+      image.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openScreenshot(image);
+        }
+      });
+    });
+
+    screenshotLightboxClose.addEventListener('click', () => screenshotLightbox.close());
+    screenshotLightboxImage.addEventListener('click', () => screenshotLightbox.close());
+    screenshotLightbox.addEventListener('click', (event) => {
+      if (event.target === screenshotLightbox) screenshotLightbox.close();
+    });
+    screenshotLightbox.addEventListener('close', () => {
+      screenshotLightboxImage.removeAttribute('src');
+      screenshotLightboxImage.alt = '';
+    });
+
     // Use the light-background logo variant and avoid nested black tiles.
     document.querySelectorAll('img[alt="Trans Hotel Group Logo"]').forEach((logo) => {
       logo.src = 'thg_logo_light.png';
@@ -952,6 +1032,14 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if (screenshotLightbox.open) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          screenshotLightbox.close();
+        }
+        return;
+      }
+
       if (e.key === 'ArrowRight' || e.key === ' ') {
         e.preventDefault();
         goTo(current + 1);
