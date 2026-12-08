@@ -73,9 +73,15 @@
       <div class="flex items-center gap-2">
         <button
           id="toggleNotesBtn"
-          class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:border-[var(--primary)] transition-colors cursor-pointer"
+          type="button"
+          aria-label="Show speaker notes"
+          aria-pressed="false"
+          class="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition-colors cursor-pointer"
         >
-          Show Speaker Notes
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="5" y="3" width="15" height="18" rx="2" />
+            <path d="M9 3v18M5 7H3m2 5H3m2 5H3M12 8h5m-5 4h5m-5 4h3" />
+          </svg>
         </button>
         <span id="slideCounter" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-mono tabular-nums">
           1 / 25
@@ -931,7 +937,8 @@
     toggleNotesBtn.addEventListener('click', () => {
       showNotes = !showNotes;
       notesBox.classList.toggle('hidden', !showNotes);
-      toggleNotesBtn.textContent = showNotes ? 'Hide Speaker Notes' : 'Show Speaker Notes';
+      toggleNotesBtn.setAttribute('aria-label', showNotes ? 'Hide speaker notes' : 'Show speaker notes');
+      toggleNotesBtn.setAttribute('aria-pressed', String(showNotes));
     });
 
     // Use the light-background logo variant and avoid nested black tiles.
