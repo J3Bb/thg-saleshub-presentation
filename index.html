@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THG SalesHub — What It Is &amp; Why We Built It (Sales Team Deck)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .slide { display: none; }
+    .slide.active { display: flex; }
+    .slide-preview-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 34%);
+      gap: 1rem;
+      align-items: center;
+    }
+    .saleshub-shot {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid #e7ddd1;
+      border-radius: 0.75rem;
+      background: #f7f3ed;
+      box-shadow: 0 3px 12px rgba(48, 24, 21, 0.08);
+      color: #332322;
+    }
+    .saleshub-shot img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1.6;
+      object-fit: cover;
+      object-position: center 24%;
+    }
+    .saleshub-mobile-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .saleshub-mobile-strip img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 300px;
+      object-fit: contain;
+      border: 1px solid #e7ddd1;
+      border-radius: 0.75rem;
+      background: #f7f3ed;
+    }
+    @media (max-width: 640px) {
+      .slide-preview-heading { grid-template-columns: minmax(0, 1fr) 120px; gap: 0.5rem; }
+      .saleshub-mobile-strip img { max-height: 220px; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="min-h-screen flex flex-col justify-between p-4 md:p-8 max-w-6xl mx-auto gap-4">
+
+    <!-- Top Presentation Bar with THG Logo -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div class="flex items-center gap-3">
+        <div class="rounded-lg bg-[#000000] px-2 py-1 border border-[var(--border)] flex items-center justify-center">
+          <img
+            src="data:image/png;base64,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"
+            alt="Trans Hotel Group Logo"
+            class="h-10 w-auto object-contain"
+          />
+        </div>
+        <div>
+          <div class="text-sm font-bold tracking-tight">THG SalesHub — Sales Team Briefing</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Trans Hotel Group • Built For Sales</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="toggleNotesBtn"
+          class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:border-[var(--primary)] transition-colors cursor-pointer"
+        >
+          Show Speaker Notes
+        </button>
+        <span id="slideCounter" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-mono tabular-nums">
+          1 / 25
+        </span>
+      </div>
+    </header>
+
+    <!-- Slide Viewport -->
+    <main class="flex-1 flex flex-col justify-center">
+
+      <!-- SLIDE 1: Cover -->
+      <section class="slide active flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm" data-notes="Welcome everyone! Today is all about introducing THG SalesHub—built exclusively to empower our sales teams across all 8 Trans Hotel Group properties. First we'll walk through what THG SalesHub actually is, and then why we built it around your daily selling workflow.">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-4 max-w-2xl">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold border border-[var(--primary)] text-[var(--primary)]">
+              TRANS HOTEL GROUP • SALES TEAM BRIEFING
+            </span>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">
+              Introducing <span class="text-[var(--primary)]">THG SalesHub</span>
+            </h1>
+            <p class="text-base md:text-lg text-[var(--muted-foreground)] leading-relaxed">
+              What THG SalesHub is, why we built it for our sales floor, and how it helps you spend less time on admin and close more deals across our 8 properties.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-[#000000] p-5 border border-[var(--border)] shadow-md flex-shrink-0 self-center md:self-auto">
+            <img
+              src="data:image/png;base64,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"
+            alt="Trans Hotel Group Logo"
+            class="h-36 w-auto object-contain"
+          />
+        </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-[var(--border)] mt-6">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs font-semibold text-[var(--primary)] uppercase">Built For</div>
+            <div class="text-lg font-bold mt-1">Sales Teams</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Hotel Sales, Corporate Accounts, MICE &amp; DOSM</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs font-semibold text-[var(--primary)] uppercase">Rule #1</div>
+            <div class="text-lg font-bold mt-1">Enter Once, Use Everywhere</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Zero re-typing across visits, pipeline &amp; reports</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs font-semibold text-[var(--primary)] uppercase">Portfolio Scope</div>
+            <div class="text-lg font-bold mt-1">8 THG Properties</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Bandung, Jakarta, Bali &amp; Tanjung Pinang</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: What is THG SalesHub? (EXPLAINED FIRST!) -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm" data-notes="Before we talk about why we built it, let's clarify what THG SalesHub actually is. It is Trans Hotel Group's dedicated, lightweight CRM, Sales Activity Hub, and Account Intelligence platform connecting all 8 THG hotels in one shared workspace—covering daily visits, corporate accounts, contacts, cross-hotel mapping, pipeline opportunities, follow-ups, and production revenue.">
+        <div class="space-y-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">01 • WHAT IS THG SALESHUB?</span>
+          <h2 class="text-2xl md:text-3xl font-bold">One Shared Sales Workspace Across All 8 THG Properties</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            THG SalesHub is a <strong class="text-[var(--foreground)]">hospitality-first CRM + Sales Activity &amp; Production Intelligence platform</strong> built specifically for Trans Hotel Group's corporate and hotel sales teams.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 my-5">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="text-xs font-bold text-[var(--primary)] uppercase">1. Field Activity Hub</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Log sales visits, calls, site inspections, MICE meetings, and WhatsApp touchpoints in under 90 seconds.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="text-xs font-bold text-[var(--primary)] uppercase">2. Account &amp; Contact Memory</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Centralized corporate directory with unlimited Decision Makers, Influencers, Gatekeepers, and competitor intel.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="text-xs font-bold text-[var(--primary)] uppercase">3. Cross-Hotel Pipeline</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Visual Account Mapping across 8 hotels, 8-stage opportunity Kanban, and automated follow-up queues.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+            <div class="text-xs font-bold text-[var(--primary)] uppercase">4. Revenue Credit Engine</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Links your activities directly to realized Room Nights, ADR, F&amp;B, and MICE production—zero manual spreadsheets.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs space-y-1.5">
+          <div class="font-bold text-[var(--foreground)]">Connected Across 8 THG Hotel Properties:</div>
+          <div class="flex flex-wrap gap-2 text-[var(--muted-foreground)]">
+            <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">TLH Bandung</span>
+            <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">The Trans Resort Bali (TRB)</span>
+            <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">Four Star by Trans Hotel (FSR)</span>
+            <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">Ibis Bandung Trans Studio (IBTS)</span>
+            <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">Trans Hotel Jakarta (THJ)</span>
+            <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">TLH Surabaya (TLS)</span>
+            <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">Fashion Hotel Legian (FHL)</span>
+            <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">Aston Tanjung Pinang (ATP)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Why We Built It (Pain Points) -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm" data-notes="Now that we know what THG SalesHub is, here is WHY we built it. Be honest—how many hours did you lose last month copying visit notes into Excel, searching WhatsApp for a procurement phone number, or realizing a colleague from another THG hotel pitched your same client? We built this app to eliminate those exact daily frustrations.">
+        <div class="space-y-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">02 • WHY WE BUILT IT</span>
+          <h2 class="text-2xl md:text-3xl font-bold">The Everyday Frustrations Slowing Our Sales Floor Down</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Great salespeople lose time and deals to disconnected spreadsheets—not lack of hustle.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="text-sm font-bold text-[var(--error)]">1. Triple Data Entry After Every Visit</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Writing notes in WhatsApp, re-typing into an activity sheet, updating a separate pipeline tracker, and compiling Friday reports steals hours of prime selling time.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="text-sm font-bold text-[var(--error)]">2. Lost Contacts &amp; Decision Maker Blindspots</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              When key contact details live in personal phones or scattered files, you walk into meetings unsure who holds the budget vs. who is just the gatekeeper.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="text-sm font-bold text-[var(--error)]">3. Silent Account Slippage &amp; Competitor Poaching</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              A busy month passes, a follow-up gets buried, a contract nears expiry—and an incumbent competitor sneaks in with a 15% discount before you notice.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="text-sm font-bold text-[var(--error)]">4. Missed Cross-Hotel Revenue &amp; Ownership Friction</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Your Bandung client books Bali or Jakarta with another chain simply because THG teams lacked visibility, or two reps accidentally call the same company.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+          <strong class="text-[var(--foreground)]">Why generic CRMs don't work either:</strong> They aren't built for Room Nights, ADR, MICE Banquets, or multi-hotel mapping. THG SalesHub was built around how hotel sales actually works.
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Core Design Promise -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm" data-notes="This slide is our promise to every salesperson. Every screen was engineered around one rule: Enter data once, use it everywhere—so technology does the administrative work for you.">
+        <div class="space-y-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">03 • OUR CORE PROMISE TO SALES</span>
+          <h2 class="text-2xl md:text-3xl font-bold">&ldquo;Enter Data Once, Use It Everywhere.&rdquo;</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Designed around how hotel salespeople work in the field—not how back-office admins think.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="text-xs font-bold uppercase text-[var(--success)]">Zero Re-Typing</div>
+            <div class="text-base font-bold">Auto-Populated Details</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Once a company is in THG SalesHub, its tier, address, incumbent competitor, and contacts auto-fill across Activities, Opportunities, Follow-ups, and Production.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="text-xs font-bold uppercase text-[var(--primary)]">1 Action = 4 Updates</div>
+            <div class="text-base font-bold">Automatic Cascade</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Save one sales visit and the system automatically refreshes Account Health, schedules your Next Follow-up task, and creates the Pipeline deal if you spotted revenue.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="text-xs font-bold uppercase text-[var(--link)]">Mobile-Ready Field Entry</div>
+            <div class="text-base font-bold">Log Right From Lobby or Car</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Finish a client coffee or site inspection, tap &ldquo;Log Activity (&lt;90s)&rdquo; on your phone or tablet, and your Friday reporting is already done.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--primary)] text-xs">
+          <strong class="text-[var(--primary)]">What changes for you on Monday morning:</strong> Stop preparing manual weekly activity spreadsheets—your live logs generate reports automatically.
+        </div>
+      </section>
+
+      <!-- SLIDE 5: <90s Activity Logger -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm" data-notes="Walk through the actual Fast Activity Logger flow in the app. You select the company, pick the contact (auto-filled!), choose one of the 17 hospitality activity types like Site Inspection or MICE Meeting, log the outcome, toggle Opportunity if there's revenue, and set your next follow-up. Under 90 seconds, done.">
+        <div class="space-y-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">04 • SPEED IN THE FIELD</span>
+          <h2 class="text-2xl md:text-3xl font-bold">Log Any Visit in Under 90 Seconds</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">One clean workflow replaces visit forms, task reminders, and pipeline updates.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 my-6 items-stretch">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between">
+            <div class="text-xs font-mono font-bold text-[var(--primary)]">STEP 1</div>
+            <div class="text-sm font-bold mt-2">Pick Company</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">Auto-fills location, tier, and incumbent competitor.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between">
+            <div class="text-xs font-mono font-bold text-[var(--primary)]">STEP 2</div>
+            <div class="text-sm font-bold mt-2">Pick Contact</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">Decision maker phone &amp; email populate instantly.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between">
+            <div class="text-xs font-mono font-bold text-[var(--primary)]">STEP 3</div>
+            <div class="text-sm font-bold mt-2">Type &amp; Result</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">17 hotel sales types: Sales Visit, Site Inspection, MICE, WhatsApp.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between">
+            <div class="text-xs font-mono font-bold text-[var(--primary)]">STEP 4</div>
+            <div class="text-sm font-bold mt-2">Flag Deal (Optional)</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">Enter est. Room Nights &amp; ADR; revenue calculates automatically.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--primary)] flex flex-col justify-between">
+            <div class="text-xs font-mono font-bold text-[var(--success)]">AUTO-SAVE</div>
+            <div class="text-sm font-bold mt-2">Next Follow-Up</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">Creates task, updates Health Score &amp; logs deal in one click.</p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs flex flex-wrap items-center justify-between gap-2">
+          <span><strong class="text-[var(--foreground)]">Bonus for MICE &amp; Corporate Reps:</strong> Capture Competitor 1/2/3, Incumbent Rate, and Client Budget right in the same screen to get DOSM rate support faster.</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Stakeholder & Contact Intelligence -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm" data-notes="In B2B hotel sales, a single corporate account has multiple buyers: Procurement signs the corporate rate, HR runs training retreats, and Marketing runs gala events. THG SalesHub lets you map unlimited contacts per company and tag who actually signs the check.">
+        <div class="space-y-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">05 • KNOW THE ROOM</span>
+          <h2 class="text-2xl md:text-3xl font-bold">Never Walk Into a Client Meeting Blind</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Unlimited contacts per company with clear buying-role intelligence and 360° Account Dossiers.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+            <div class="text-sm font-bold">Multi-Stakeholder Mapping Per Account</div>
+            <div class="space-y-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-between">
+                <div>
+                  <div class="font-bold">Decision Makers</div>
+                  <div class="text-[var(--muted-foreground)]">Who approves annual RFPs, budgets &amp; contracts</div>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">Signs Deal</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-between">
+                <div>
+                  <div class="font-bold">Influencers</div>
+                  <div class="text-[var(--muted-foreground)]">Event leads, training managers, food-tasting VIPs</div>
+                </div>
+                <span class="px-2 py-0.5 rounded border border-[var(--border)] font-semibold">Champions You</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-between">
+                <div>
+                  <div class="font-bold">Gatekeepers</div>
+                  <div class="text-[var(--muted-foreground)]">Executive assistants who control calendar access</div>
+                </div>
+                <span class="px-2 py-0.5 rounded border border-[var(--border)] font-semibold">Opens Doors</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+            <div class="text-sm font-bold">Relationship Memory That Wins Loyalty</div>
+            <ul class="space-y-2 text-xs text-[var(--muted-foreground)] list-disc pl-4 leading-relaxed">
+              <li><strong class="text-[var(--foreground)]">Preferred Channel:</strong> Know instantly whether to message on WhatsApp, send formal Email, call, or drop by in person.</li>
+              <li><strong class="text-[var(--foreground)]">Personal Notes &amp; Birthdays:</strong> Remember preferences (e.g., VIP suite upgrades, golf, tasting favorites) without relying on memory.</li>
+              <li><strong class="text-[var(--foreground)]">Relationship Depth:</strong> Track progression from <em>New → Developing → Good → Strong → Strategic</em>.</li>
+              <li><strong class="text-[var(--foreground)]">360° Account Dossier:</strong> One click opens all contacts, past visits, open deals, and realized Room/F&amp;B/MICE revenue together.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Account Health & Follow-up Safety Net -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm" data-notes="Nothing hurts a salesperson more than losing a warm account simply because things got busy. THG SalesHub acts like your personal co-pilot: it flags overdue follow-ups and warns you before a competitor takes your account.">
+        <div class="space-y-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">06 • YOUR PERSONAL SAFETY NET</span>
+          <h2 class="text-2xl md:text-3xl font-bold">Protect Your Accounts Before Competitors Move In</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Automated Account Health Scoring and Follow-Up queues keep deals warm and renewals safe.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+            <div class="text-sm font-bold">Live Account Health Radar (0–100)</div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-lg border border-[var(--success)] bg-[var(--card)]">
+                <div class="font-bold text-[var(--success)]">Healthy (80–100)</div>
+                <div class="text-[var(--muted-foreground)] mt-0.5">Recent touchpoints &amp; active pace</div>
+              </div>
+              <div class="p-2.5 rounded-lg border border-[var(--warning)] bg-[var(--card)]">
+                <div class="font-bold text-[var(--warning)]">Watch (60–79)</div>
+                <div class="text-[var(--muted-foreground)] mt-0.5">Slowing activity or contract nearing expiry</div>
+              </div>
+              <div class="p-2.5 rounded-lg border border-[var(--error)] bg-[var(--card)]">
+                <div class="font-bold text-[var(--error)]">At Risk (30–59)</div>
+                <div class="text-[var(--muted-foreground)] mt-0.5">&gt;45d silent + competitor threat</div>
+              </div>
+              <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)]">
+                <div class="font-bold text-[var(--muted-foreground)]">Dormant (&lt;30)</div>
+                <div class="text-[var(--muted-foreground)] mt-0.5">Reactivation campaign needed</div>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Gives you the exact <em>why</em> (e.g., &ldquo;Contract expiring in &lt;30 days&rdquo; or &ldquo;Competitor pitching 15% discount&rdquo;) so your DOSM backs you up fast.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+            <div class="text-sm font-bold">Follow-Up Action Center</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Every activity or opportunity automatically builds your daily to-do list organized into three focused queues:
+            </p>
+            <div class="space-y-2 text-xs">
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--error)] flex justify-between">
+                <span class="font-bold text-[var(--error)]">Overdue Tasks</span>
+                <span class="text-[var(--muted-foreground)]">Visual alert so nothing slips</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--warning)] flex justify-between">
+                <span class="font-bold text-[var(--warning)]">Today's Actions</span>
+                <span class="text-[var(--muted-foreground)]">Your exact morning hit-list</span>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] flex justify-between">
+                <span class="font-bold">Upcoming (7–14 Days)</span>
+                <span class="text-[var(--muted-foreground)]">1-click mark complete</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Cross-Hotel Selling & Account Mapping (8 Hotels, NO TLY) -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm" data-notes="Here is one of the biggest revenue unlocks for sales reps: the Account Mapping Matrix. Instead of seeing only your own hotel, you can see where an account is Active, Potential, or Untapped across all 8 THG hotel properties—and team up with sister hotels to close much larger group deals.">
+        <div class="space-y-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">07 • BIGGER DEALS TOGETHER</span>
+          <h2 class="text-2xl md:text-3xl font-bold">Turn Single-Hotel Clients Into Group-Wide Wins</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Visual Company × 8 THG Hotels Matrix highlights untapped cross-selling right in front of you.</p>
+        </div>
+
+        <div class="overflow-x-auto my-5 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+          <table class="w-full text-left text-xs">
+            <thead class="border-b border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">
+              <tr>
+                <th class="p-3 font-semibold">Corporate Account</th>
+                <th class="p-3 font-semibold text-center">TLH</th>
+                <th class="p-3 font-semibold text-center">TRB</th>
+                <th class="p-3 font-semibold text-center">FSR</th>
+                <th class="p-3 font-semibold text-center">IBTS</th>
+                <th class="p-3 font-semibold text-center">THJ</th>
+                <th class="p-3 font-semibold text-center">TLS</th>
+                <th class="p-3 font-semibold text-center">FHL</th>
+                <th class="p-3 font-semibold text-center">ATP</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="p-3 font-bold">PT Telkom Indonesia</td>
+                <td class="p-3 text-center text-[var(--success)] font-semibold">Active</td>
+                <td class="p-3 text-center text-[var(--link)] font-semibold">Cross-Sell</td>
+                <td class="p-3 text-center text-[var(--warning)]">Potential</td>
+                <td class="p-3 text-center text-[var(--success)] font-semibold">Active</td>
+                <td class="p-3 text-center text-[var(--success)] font-semibold">Active</td>
+                <td class="p-3 text-center text-[var(--warning)]">Potential</td>
+                <td class="p-3 text-center text-[var(--muted-foreground)]">—</td>
+                <td class="p-3 text-center text-[var(--muted-foreground)]">—</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold">PT Bank Mandiri</td>
+                <td class="p-3 text-center text-[var(--success)] font-semibold">Active</td>
+                <td class="p-3 text-center text-[var(--success)] font-semibold">Active</td>
+                <td class="p-3 text-center text-[var(--muted-foreground)]">—</td>
+                <td class="p-3 text-center text-[var(--success)] font-semibold">Active</td>
+                <td class="p-3 text-center text-[var(--success)] font-semibold">Active</td>
+                <td class="p-3 text-center text-[var(--success)] font-semibold">Active</td>
+                <td class="p-3 text-center text-[var(--muted-foreground)]">—</td>
+                <td class="p-3 text-center text-[var(--muted-foreground)]">—</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold">Shopee Indonesia</td>
+                <td class="p-3 text-center text-[var(--success)] font-semibold">Active</td>
+                <td class="p-3 text-center text-[var(--warning)]">Potential</td>
+                <td class="p-3 text-center text-[var(--success)] font-semibold">Active</td>
+                <td class="p-3 text-center text-[var(--muted-foreground)]">—</td>
+                <td class="p-3 text-center text-[var(--success)] font-semibold">Active</td>
+                <td class="p-3 text-center text-[var(--muted-foreground)]">—</td>
+                <td class="p-3 text-center text-[var(--muted-foreground)]">—</td>
+                <td class="p-3 text-center text-[var(--muted-foreground)]">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <strong class="text-[var(--primary)]">Why this helps you sell:</strong> Pitch a nationwide rate agreement across Bandung, Jakarta, Bali &amp; Surabaya—beating standalone local competitors.
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <strong class="text-[var(--success)]">Zero turf wars:</strong> Every cell displays the Account Owner, Supporting Rep, Current Revenue, and Target Revenue transparently.
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Security & Client Data Protection -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-8 min-h-[460px] shadow-sm" data-notes="Review the four protections for client data: encryption in transit and at rest, role- and property-scoped access, verified employee authentication with audit trails, and automated backups.">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">08 • TRUST &amp; DATA PROTECTION</span>
+          <h2 class="text-2xl md:text-3xl font-bold mt-2">Security &amp; Client Data Protection</h2>
+        </div>
+        <div class="divide-y divide-[var(--border)] my-5">
+          <div class="flex items-start gap-4 py-4"><span class="text-xl text-[var(--primary)]">◆</span><p class="text-base md:text-lg leading-relaxed"><strong>End-to-End Encryption:</strong> All data in transit and at rest secured by Google Cloud.</p></div>
+          <div class="flex items-start gap-4 py-4"><span class="text-xl text-[var(--primary)]">◆</span><p class="text-base md:text-lg leading-relaxed"><strong>Role-Based Access Control:</strong> Data visibility strictly scoped by role and hotel property.</p></div>
+          <div class="flex items-start gap-4 py-4"><span class="text-xl text-[var(--primary)]">◆</span><p class="text-base md:text-lg leading-relaxed"><strong>Verified Authentication:</strong> Restricted to active employees with complete audit trails.</p></div>
+          <div class="flex items-start gap-4 py-4"><span class="text-xl text-[var(--primary)]">◆</span><p class="text-base md:text-lg leading-relaxed"><strong>Automated Backups:</strong> Full protection against client database history loss.</p></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Pipeline & Clean Account Ownership -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm" data-notes="Two major frustrations for sales reps are unclear forecasts and duplicate account fights. Our 8-stage Kanban pipeline automatically calculates weighted expected revenue, and our Duplicate Prevention scanner protects your account ownership before anyone creates a duplicate record.">
+        <div class="space-y-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">09 • CLEAR PIPELINE &amp; FAIR CREDIT</span>
+          <h2 class="text-2xl md:text-3xl font-bold">8-Stage Pipeline + Zero Duplicate Account Conflicts</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Track every deal from Lead to Won while protecting who owns each corporate relationship.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+            <div class="text-sm font-bold">Visual 8-Stage Sales Funnel</div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <span class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)]">1. Lead</span>
+              <span class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)]">2. Qualified</span>
+              <span class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)]">3. Meeting</span>
+              <span class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)]">4. Proposal</span>
+              <span class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)]">5. Negotiation</span>
+              <span class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)]">6. Verbal Commit</span>
+              <span class="px-2 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">7. Won</span>
+              <span class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)]">8. Lost</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Automatically computes <strong class="text-[var(--foreground)]">Expected Revenue = Total Est. Revenue × Probability</strong> across Room, F&amp;B, and MICE revenue. Switch between Kanban board and Table view anytime.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">
+            <div class="text-sm font-bold">Duplicate Prevention Protects Ownership</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Before a new company can be created, the system scans <strong class="text-[var(--foreground)]">Name, Company Code, Phone, Email &amp; Website</strong>.
+            </p>
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--warning)] text-xs space-y-1">
+              <div class="font-bold text-[var(--warning)]">Possible Duplicate Account Detected</div>
+              <div class="text-[var(--muted-foreground)]">Shows who already owns the account and lets admins merge records cleanly—preserving all your activities, contacts, and revenue credit.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Why We Built It as a PWA -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-8 min-h-[460px] shadow-sm" data-notes="A Progressive Web App gives the sales team fast, app-like access without an installation barrier. It can be added to the home screen, uses little phone storage, and updates automatically.">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">10 • BUILT FOR THE FIELD</span>
+          <h2 class="text-2xl md:text-3xl font-bold mt-2">Why We Built It as a PWA</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-6 my-5">
+          <img src="./pwa_field_sales.png" alt="Sales professional using a smartphone at work" class="w-full h-64 md:h-[360px] object-cover rounded-2xl" />
+
+          <div class="space-y-5">
+            <p class="text-lg font-bold leading-relaxed">
+              Progressive Web App delivers native mobile speed without installation barriers.
+            </p>
+
+            <div class="flex items-start gap-3">
+              <svg aria-hidden="true" class="w-5 h-5 mt-0.5 flex-shrink-0 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M11 18h2"></path>
+              </svg>
+              <p class="text-sm leading-relaxed text-[var(--muted-foreground)]">
+                <strong class="text-[var(--foreground)]">Add to Home Screen:</strong> Runs like a native app on both iOS and Android.
+              </p>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <svg aria-hidden="true" class="w-5 h-5 mt-0.5 flex-shrink-0 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+              </svg>
+              <p class="text-sm leading-relaxed text-[var(--muted-foreground)]">
+                <strong class="text-[var(--foreground)]">Lightweight Footprint:</strong> Saves smartphone storage space for field sales teams.
+              </p>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <svg aria-hidden="true" class="w-5 h-5 mt-0.5 flex-shrink-0 text-[var(--primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 7v5h-5"></path><path d="M4 17v-5h5"></path><path d="M5.6 9A7 7 0 0 1 18 6l2 2"></path><path d="M18.4 15A7 7 0 0 1 6 18l-2-2"></path>
+              </svg>
+              <p class="text-sm leading-relaxed text-[var(--muted-foreground)]">
+                <strong class="text-[var(--foreground)]">Instant Updates:</strong> New features deploy automatically without manual downloads.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: Modern Architecture on Google Cloud -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-8 min-h-[460px] shadow-sm" data-notes="The platform runs on Google Cloud Run, sends sales activity and reservation data into BigQuery Analytics, and turns that data into real-time commercial insights for corporate and unit leaders.">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">11 • CONNECTED DATA TO INSIGHT</span>
+          <h2 class="text-2xl md:text-3xl font-bold mt-2">Modern Architecture on Google Cloud</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 items-center gap-3 my-8">
+          <article class="md:col-span-1 p-5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-center space-y-3">
+            <svg aria-hidden="true" class="w-9 h-9 mx-auto text-[#0f9f92]" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><circle cx="17" cy="7.5" r="1" fill="white"></circle><circle cx="17" cy="16.5" r="1" fill="white"></circle>
+            </svg>
+            <h3 class="font-bold">Google Cloud Run</h3>
+            <p class="text-sm leading-relaxed text-[var(--muted-foreground)]">Auto-scaling runtime guarantees fast access anytime.</p>
+          </article>
+
+          <svg aria-hidden="true" class="w-7 h-7 mx-auto rotate-90 md:rotate-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>
+          </svg>
+
+          <article class="md:col-span-1 p-5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-center space-y-3">
+            <svg aria-hidden="true" class="w-9 h-9 mx-auto text-[#0f9f92]" viewBox="0 0 24 24" fill="currentColor">
+              <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5c0 1.7-3.6 3-8 3S4 6.7 4 5Z"></path><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6c0 1.7-3.6 3-8 3s-8-1.3-8-3Z"></path>
+            </svg>
+            <h3 class="font-bold">BigQuery Analytics</h3>
+            <p class="text-sm leading-relaxed text-[var(--muted-foreground)]">Centralized warehouse uniting sales logs with reservations.</p>
+          </article>
+
+          <svg aria-hidden="true" class="w-7 h-7 mx-auto rotate-90 md:rotate-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path>
+          </svg>
+
+          <article class="md:col-span-1 p-5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-center space-y-3">
+            <svg aria-hidden="true" class="w-9 h-9 mx-auto text-[#e77b00]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11 2v10h10A10 10 0 0 0 11 2Z"></path><path d="M9 4.1A9 9 0 1 0 19.9 15H9Z"></path><path d="m16 13 5 5" stroke="white" stroke-width="1.5"></path>
+            </svg>
+            <h3 class="font-bold">Real-Time Insights</h3>
+            <p class="text-sm leading-relaxed text-[var(--muted-foreground)]">Accurate commercial dashboards for corporate and unit leaders.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: Prove Your Impact & Daily Rhythm -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm" data-notes="Your hard work shouldn't disappear at month-end. THG SalesHub connects your activities directly to realized Room Nights, ADR, F&B, and MICE production—and showcases your conversion rate and productivity. Starting this week, just follow this simple 5-minute daily rhythm.">
+        <div class="space-y-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">13 • RECOGNITION &amp; DAY-1 ROUTINE</span>
+          <h2 class="text-2xl md:text-3xl font-bold">Prove Your Impact &amp; Win With a 5-Minute Rhythm</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Full credit across Room, F&amp;B &amp; MICE revenue—backed by three effortless daily habits.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="text-xs font-bold uppercase text-[var(--success)]">What Gets Recognized</div>
+            <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] list-disc pl-4 leading-relaxed">
+              <li><strong class="text-[var(--foreground)]">Full Revenue Attribution:</strong> Room Nights, ADR, Banquet F&amp;B, and MICE revenue linked back to you.</li>
+              <li><strong class="text-[var(--foreground)]">Smarter KPIs:</strong> Win Conversion %, Revenue per Visit, Revenue per Activity &amp; Follow-Up Completion Rate.</li>
+              <li><strong class="text-[var(--foreground)]">Role-Scoped Privacy:</strong> Your account notes stay protected within your assigned scope.</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[var(--background)] border border-[var(--primary)] space-y-2">
+            <div class="text-xs font-bold uppercase text-[var(--primary)]">Your New 5-Minute Daily Habit</div>
+            <div class="space-y-2 text-xs">
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <strong>08:30 AM (1 min):</strong> Check <em>Follow-up Management</em> for Overdue &amp; Today's tasks.
+              </div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <strong>Post-Meeting (90 sec):</strong> Tap <em>Log Activity (&lt;90s)</em>—done with Friday reporting!
+              </div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <strong>Weekly (2 min):</strong> Scan <em>Opportunities Kanban</em> &amp; <em>Account Matrix</em> for cross-sells.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--primary)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-bold">THG SalesHub: Built For Sales. Powered By One Group.</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Questions, feedback, or accounts to add? Let's review live in the app now.</div>
+          </div>
+          <span class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold self-start sm:self-auto">
+            Let's Close More Together
+          </span>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: Sales Executive Section -->
+      <section class="slide flex-col justify-center bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 md:p-14 min-h-[460px] shadow-sm">
+        <div class="slide-preview-heading w-full">
+          <div class="max-w-3xl space-y-5">
+            <div class="text-sm font-bold uppercase tracking-widest text-[var(--primary)]">PART 1</div>
+            <h2 class="text-4xl md:text-6xl font-extrabold tracking-tight">Sales Executive</h2>
+            <p class="text-lg md:text-xl leading-relaxed text-[var(--muted-foreground)]">Home, Log activity, Pipeline, Accounts and My production.</p>
+          </div>
+          <figure class="saleshub-shot" aria-label="Sales Executive Home screen from the overview PDF">
+            <img src="./saleshub_screenshots/saleshub_home.png" alt="SalesHub Home screenshot from the overview PDF" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- SLIDE 15: Sales Executive Home -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm">
+        <div class="slide-preview-heading">
+          <div class="space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">HOME · SALES</span>
+            <h2 class="text-2xl md:text-3xl font-bold">One screen tells you what to do today</h2>
+          </div>
+          <figure class="saleshub-shot">
+            <img src="./saleshub_screenshots/saleshub_home.png" alt="SalesHub Home dashboard with follow-ups, notices, insights, and performance" />
+          </figure>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-5">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm">Today's follow-ups and overdue ones, at the top</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm">A big <strong>Log New Activity</strong> button</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm">Top 3 insights on accounts that need attention</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm">Approval and kudos notices, closed with <strong>OK</strong></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 16: Log Activity -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm">
+        <div class="slide-preview-heading">
+          <div class="space-y-2"><span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">LOG ACTIVITY</span><h2 class="text-2xl md:text-3xl font-bold">Log a visit in about a minute</h2></div>
+          <figure class="saleshub-shot" aria-label="Log Activity screen from the overview PDF">
+            <img src="./saleshub_screenshots/saleshub_activity.png" alt="Log Activity screen with activity-type choices and four-step form" />
+          </figure>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-5">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm"><strong>Activity:</strong> type, date, time</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm"><strong>Client:</strong> company and contact</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm"><strong>Result:</strong> outcome and notes</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm"><strong>Deal &amp; next step:</strong> the deal in the pipeline and the next follow-up</div>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--primary)] text-sm">Drafts are saved on the device, so nothing is lost if the signal drops.</div>
+      </section>
+
+      <!-- SLIDE 17: Pipeline -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm">
+        <div class="slide-preview-heading">
+          <div class="space-y-2"><span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">PIPELINE</span><h2 class="text-2xl md:text-3xl font-bold">Every deal has a stage and a probability</h2></div>
+          <figure class="saleshub-shot" aria-label="Pipeline screen from the overview PDF">
+            <img src="./saleshub_screenshots/saleshub_pipeline.png" alt="Pipeline board showing stage probabilities, totals, and opportunities" />
+          </figure>
+        </div>
+        <div class="overflow-x-auto my-5 rounded-xl border border-[var(--border)] bg-[var(--background)]">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-[var(--background)] text-[var(--muted-foreground)]"><tr><th class="p-3">Stage</th><th class="p-3">Probability</th></tr></thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><td class="p-3">Lead</td><td class="p-3">10%</td></tr>
+              <tr><td class="p-3">Qualified</td><td class="p-3">30%</td></tr>
+              <tr><td class="p-3">Meeting</td><td class="p-3">40%</td></tr>
+              <tr><td class="p-3">Proposal</td><td class="p-3">60%</td></tr>
+              <tr><td class="p-3">Negotiation</td><td class="p-3">75%</td></tr>
+              <tr><td class="p-3">Verbal commitment</td><td class="p-3">90%</td></tr>
+              <tr><td class="p-3">Won · DOS / DOSM approval</td><td class="p-3">100%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SLIDE 18: Accounts -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm">
+        <div class="slide-preview-heading">
+          <div class="space-y-2"><span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">ACCOUNTS</span><h2 class="text-2xl md:text-3xl font-bold">One profile per company, with a health score</h2></div>
+          <figure class="saleshub-shot" aria-label="Accounts screen from the overview PDF">
+            <img src="./saleshub_screenshots/saleshub_accounts.png" alt="Accounts screen with company search, account details, production, and health" />
+          </figure>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-5 text-sm">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">Production this year, room nights, ADR, visits</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">Account health 0–100: Healthy 80+, Watch 60–79, At risk 30–59, Dormant &lt; 30</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">Contacts, activity history and deals</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 19: My Production -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm">
+        <div class="slide-preview-heading">
+          <div class="space-y-2"><span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">MY PRODUCTION</span><h2 class="text-2xl md:text-3xl font-bold">Realized and upcoming, clearly separated</h2></div>
+          <figure class="saleshub-shot" aria-label="My Production screen from the overview PDF">
+            <img src="./saleshub_screenshots/saleshub_production.png" alt="My Production dashboard with realized and upcoming revenue" />
+          </figure>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-5 text-sm">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>Realized:</strong> the guest has stayed or the event has run, approved by the DOS / DOSM</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]"><strong>Confirmed upcoming:</strong> certain, but not yet counted as actual</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">Filter: Last year · This month · Quarter · YTD · Custom</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 20: DOS/DOSM Section -->
+      <section class="slide flex-col justify-center bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 md:p-14 min-h-[460px] shadow-sm">
+        <div class="slide-preview-heading w-full">
+          <div class="max-w-3xl space-y-5"><div class="text-sm font-bold uppercase tracking-widest text-[var(--primary)]">PART 2</div><h2 class="text-4xl md:text-6xl font-extrabold tracking-tight">DOS / DOSM</h2><p class="text-lg md:text-xl leading-relaxed text-[var(--muted-foreground)]">Monitor the team, approve the numbers, lock the yearly plan and act on insights.</p></div>
+          <figure class="saleshub-shot" aria-label="My Team screen from the overview PDF">
+            <img src="./saleshub_screenshots/saleshub_team.png" alt="DOS and DOSM team dashboard from the overview PDF" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- SLIDE 21: My Team -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm">
+        <div class="slide-preview-heading">
+          <div class="space-y-2"><span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">MY TEAM · DOS / DOSM</span><h2 class="text-2xl md:text-3xl font-bold">See who needs a push today</h2></div>
+          <figure class="saleshub-shot" aria-label="Team reporting and performance screen">
+            <img src="./saleshub_screenshots/saleshub_team.png" alt="My Team screen with salesperson activity, reporting status, reminders, and leaderboard" />
+          </figure>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-5 text-sm">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">Not reporting label after 3 days without a report</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">Send reminder and Remind follow-ups, as often as needed</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">Send kudos to recognise good work</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">Everything lands on the salesperson's phone</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 22: Approvals -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm">
+        <div class="slide-preview-heading">
+          <div class="space-y-2"><span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">APPROVALS · DOS / DOSM</span><h2 class="text-2xl md:text-3xl font-bold">Key numbers always go through approval</h2></div>
+          <figure class="saleshub-shot" aria-label="Approvals screen with pending requests">
+            <img src="./saleshub_screenshots/saleshub_approvals.png" alt="Approvals screen showing pending deal and revenue approvals" />
+          </figure>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-5 text-sm">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">Won deals and deal value changes</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">Realized revenue and past-period production</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">Proposed account targets</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">Account handovers and reopened deals</div>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--primary)] text-sm">Approve, reject, or edit first. The history is kept.</div>
+      </section>
+
+      <!-- SLIDE 23: Account Plan -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm">
+        <div class="slide-preview-heading">
+          <div class="space-y-2"><span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">ACCOUNT PLAN · DOS / DOSM</span><h2 class="text-2xl md:text-3xl font-bold">Account targets are agreed at the start of the year</h2></div>
+          <figure class="saleshub-shot" aria-label="Account plan screen with yearly targets">
+            <img src="./saleshub_screenshots/saleshub_account_plan.png" alt="Account Plan screen with yearly targets, target versus actual, and Excel upload" />
+          </figure>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-5 text-sm">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">Sales propose a target per account, the DOS / DOSM approves</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">See the team plan against the personal target and the gap left</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">Fill from last year, or upload Excel for many accounts at once</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">The plan closes on 31 January; accounts added later are labelled New account</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 24: Insights -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm">
+        <div class="slide-preview-heading">
+          <div class="space-y-2"><span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">INSIGHTS · DOS / DOSM</span><h2 class="text-2xl md:text-3xl font-bold">The system shows what needs follow-up</h2></div>
+          <figure class="saleshub-shot" aria-label="Insights dashboard with categorized indicators">
+            <img src="./saleshub_screenshots/saleshub_insights.png" alt="Insights dashboard showing critical, warning, opportunity, and positive indicators" />
+          </figure>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-5">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--error)] text-sm"><strong>Critical:</strong> act now</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--warning)] text-sm"><strong>Warning:</strong> keep an eye on it</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--primary)] text-sm"><strong>Opportunity:</strong> room to grow</div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--success)] text-sm"><strong>Positive:</strong> going well</div>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm">Every insight comes with a suggested action and a shortcut button.</div>
+      </section>
+
+      <!-- SLIDE 25: Phone & Notifications -->
+      <section class="slide flex-col justify-between bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-10 min-h-[460px] shadow-sm">
+        <div class="space-y-2"><span class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">PHONE &amp; NOTIFICATIONS</span><h2 class="text-2xl md:text-3xl font-bold">Works like a regular app on the phone</h2></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-5 items-center">
+          <figure class="mx-auto w-full max-w-xs m-0">
+            <div class="saleshub-mobile-strip">
+              <img src="./saleshub_screenshots/saleshub_mobile_1.png" alt="SalesHub mobile Home screen" />
+              <img src="./saleshub_screenshots/saleshub_mobile_2.png" alt="SalesHub mobile Pipeline screen" />
+              <img src="./saleshub_screenshots/saleshub_mobile_3.png" alt="SalesHub mobile profile and notifications settings" />
+            </div>
+          </figure>
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm">Bottom menu, with a <strong>+</strong> button to log</div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm">Notifications: follow-ups the day before, overdue, approvals, kudos, reminders</div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm">Automatic daily reminder at <strong>08:00 WIB</strong></div>
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm">iPhone: Safari → <strong>Add to Home Screen</strong></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Speaker Notes Drawer -->
+    <aside id="speakerNotesBox" class="hidden p-4 rounded-xl bg-[var(--card)] border border-[var(--primary)] text-xs space-y-1">
+      <div class="font-bold uppercase tracking-wider text-[var(--primary)]">Presenter Speaker Notes</div>
+      <p id="speakerNotesText" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+    </aside>
+
+    <!-- Bottom Controls -->
+    <footer class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border)]">
+      <button
+        id="prevBtn"
+        class="px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer"
+      >
+        ← Previous
+      </button>
+
+      <div id="dotsContainer" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+
+      <button
+        id="nextBtn"
+        class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 disabled:opacity-40 cursor-pointer"
+      >
+        Next →
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const counter = document.getElementById('slideCounter');
+    const dotsContainer = document.getElementById('dotsContainer');
+    const notesBox = document.getElementById('speakerNotesBox');
+    const notesText = document.getElementById('speakerNotesText');
+    const toggleNotesBtn = document.getElementById('toggleNotesBtn');
+
+    let current = 0;
+    let showNotes = false;
+
+    function renderDots() {
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.className = idx === current
+          ? 'h-2.5 w-6 rounded-full bg-[var(--primary)] transition-all cursor-pointer'
+          : 'h-2.5 w-2.5 rounded-full bg-[var(--border)] hover:bg-[var(--muted-foreground)] transition-all cursor-pointer';
+        btn.title = `Go to slide ${idx + 1}`;
+        btn.onclick = () => goTo(idx);
+        dotsContainer.appendChild(btn);
+      });
+    }
+
+    function goTo(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      notesText.textContent = slides[current].getAttribute('data-notes') || '';
+      renderDots();
+    }
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+
+    toggleNotesBtn.addEventListener('click', () => {
+      showNotes = !showNotes;
+      notesBox.classList.toggle('hidden', !showNotes);
+      toggleNotesBtn.textContent = showNotes ? 'Hide Speaker Notes' : 'Show Speaker Notes';
+    });
+
+    // Use the light-background logo variant and avoid nested black tiles.
+    document.querySelectorAll('img[alt="Trans Hotel Group Logo"]').forEach((logo) => {
+      logo.src = 'thg_logo_light.png';
+      const tile = logo.closest('div');
+      if (tile) {
+        tile.classList.remove('bg-[#000000]');
+        tile.classList.add('bg-white');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        goTo(current + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goTo(current - 1);
+      }
+    });
+
+    goTo(0);
+  </script>
+</body>
+</html>
